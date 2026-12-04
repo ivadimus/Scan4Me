@@ -85,6 +85,12 @@ input{font:inherit;color:var(--text)}
 .tile{position:relative;background:var(--surface);border-radius:16px;aspect-ratio:.95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 6px;font-size:12.5px;font-weight:600;text-align:center}
 .tile .lb{height:2.5em;line-height:1.25;display:flex;align-items:center;justify-content:center}
 .tile .ic{width:56px;height:56px}
+.scroll.tools{scrollbar-width:none;padding-bottom:calc(var(--bot) + 84px)}.scroll.tools::-webkit-scrollbar{display:none}
+.tools .head{min-height:40px;margin-bottom:0}.tools .cap{margin:12px 0 6px}
+.tools .tile{aspect-ratio:auto;height:clamp(70px,11.2vh,98px);gap:5px;border-radius:14px;font-size:12px}
+.tools .tile .ic{width:clamp(34px,5vh,44px);height:clamp(34px,5vh,44px)}.tools .tile .ic svg{width:60%;height:60%}
+.tools .tile .lb{height:2.5em}
+
 .stat{flex:1;padding:16px;background:var(--surface);border-radius:16px}
 .stat b{display:block;font-size:28px;font-weight:800}
 .seg{display:flex;background:var(--surface);border-radius:12px;padding:3px;gap:3px}
@@ -466,7 +472,7 @@ V.files=()=>{const q=S.query.trim().toLowerCase(),arch=S.sort==='arch',sgn=S.sor
  ${l.length?`<div class="list">${l.map(docRow).join('')}</div>`:`<div class="empty">${arch?'No archived documents':sgn?'No signed documents':S.docs.length?'Nothing found':'No documents yet'}</div>`}
  <p class="muted" style="text-align:center;margin-top:20px">Swipe a document left to ${arch?'restore':'archive'} or delete it.<br>In the app, PDFs also appear in the iPhone Files app.</p></div>`};
 V.tools=()=>{const T=(i,l,a,v='')=>`<button class="tile" data-a="${a}" data-v="${v}"><span class="ic">${ic(i,28)}</span><span class="lb">${l}</span></button>`;
- return `<div class="scroll"><div class="head"><h1 class="h1">Tools</h1></div>
+ return `<div class="scroll tools"><div class="head"><h1 class="h1">Tools</h1></div>
  <div class="cap">Scan</div><div class="grid3">${T('scan','Scan<br>document','scan')}${T('photo','Upload<br>photo','import')}${T('pages','Photos<br>to PDF','import')}</div>
  <div class="cap">Edit PDF</div><div class="grid3">${T('sign','Sign<br>document','pick','sign')}${T('edit','Edit<br>PDF','pick','edit')}${T('logo','Add<br>image','pick','logo')}${T('erase','Blur<br>text','pick','white')}${T('wand','Apply<br>filters','pick','filters')}</div>
  <div class="cap">Signatures</div><div class="grid3">${T('send','Request<br>signature','pick','send')}${T('signed','Signed<br>documents','showsigned')}</div>
