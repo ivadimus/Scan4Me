@@ -506,7 +506,6 @@ V.tools=()=>{const T=(i,l,a,v='')=>`<button class="tile" data-a="${a}" data-v="$
  return `<div class="scroll tools"><div class="head"><h1 class="h1">Tools</h1></div>
  <div class="cap">Scan</div><div class="grid3">${T('scan','Scan','scan')}${T('photo','Upload','import')}${T('person','ID photo','idphoto')}</div>
  <div class="cap">Edit PDF</div><div class="grid3">${T('edit','Edit PDF','pick','edit')}${T('logo','Add image','pick','logo')}${T('erase','Blur text','pick','white')}${T('wand','Apply filters','pick','filters')}</div>
- <div class="cap">Signatures</div><div class="grid3">${T('sign','Signed document','reqsign')}</div>
  <div class="cap">Export</div><div class="grid3">${T('download','Download PDF','pick','pdf')}${T('compress','Reduce size','pick','reduce')}${T('share','Share PDF','pick','share')}</div></div>`};
 V.me=()=>{const pages=S.docs.reduce((n,d)=>n+d.pages.length,0),na=S.docs.filter(d=>d.archived).length,nt=S.trash.length,nd=S.docs.length-na,ns=S.docs.filter(d=>!d.archived&&d.sign?.status==='signed').length;
  return `<div class="scroll"><div class="head"><h1 class="h1">Settings</h1></div>
