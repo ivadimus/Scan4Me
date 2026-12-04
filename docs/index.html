@@ -517,11 +517,11 @@ V.me=()=>{const pages=S.docs.reduce((n,d)=>n+d.pages.length,0),na=S.docs.filter(
  <div class="cap">PDF page size</div><div class="chips">${['A4','Letter'].map(s=>`<button class="chip ${S.pageSize===s?'on':''}" data-a="setsize" data-v="${s}">${s}</button>`).join('')}</div>
  <div class="cap">PDF quality</div><div class="chips"><button class="chip ${S.quality==='std'?'on':''}" data-a="setq" data-v="std">Standard · smaller file</button><button class="chip ${S.quality==='high'?'on':''}" data-a="setq" data-v="high">High</button></div>
  <div class="cap">Signatures</div><button class="setrow" data-a="sigs"><span>Saved signatures</span><span class="muted">${S.sigs.length} ›</span></button>
- <div class="cap">About</div><button class="setrow" data-a="credits"><span>Credits and licences</span><span class="muted">›</span></button>
  <div class="cap">Documents</div><button class="setrow" data-a="showdocs"><span>Documents</span><span class="muted">${nd} ›</span></button>
  <button class="setrow" data-a="showsigned"><span>Signed documents</span><span class="muted">${ns} ›</span></button>
  <button class="setrow" data-a="showarch"><span>Archived documents</span><span class="muted">${na} ›</span></button>
  <button class="setrow" data-a="showtrash"><span>Deleted documents</span><span class="muted">${nt} ›</span></button>
+ <div class="cap">About</div><button class="setrow" data-a="credits"><span>Credits and licences</span><span class="muted">›</span></button>
  <p class="muted" style="text-align:center;margin-top:18px">Scan4Me prototype · data stays in this browser only</p></div>`};
 
 /* crop */
