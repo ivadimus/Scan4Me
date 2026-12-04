@@ -1,56 +1,58 @@
-# Welcome to your Expo app 👋
+# Scan4Me
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Личный сканер документов для iPhone: скан → фильтры → много страниц → PDF → отправка.
+Expo SDK 58 (React Native), сборка в облаке EAS, Mac не нужен.
 
-## Get started
+## Что уже работает (этап 1, MVP)
 
-1. Install dependencies
+| Функция | Как сделано |
+|---|---|
+| Поиск краёв и углов в реальном времени, выравнивание перспективы, пакетная съёмка | Apple VisionKit (`VNDocumentCameraViewController`) через `react-native-document-scanner-plugin` |
+| Фильтры: Улучшить, Резкость, Ч/Б, Серый, Светлее, Оригинал; «ко всем страницам» | Цветовые матрицы + свёртка резкости в Skia (`src/lib/filters.ts`, `src/lib/render.ts`) |
+| Добавить страницы, повернуть, поменять порядок, удалить | `src/app/review.tsx` |
+| Сохранить PDF в приложении и в «Файлах» iPhone | `expo-print` → `Documents/PDF/`, видно в «Файлы → На iPhone → Scan4Me» |
+| Поделиться: WhatsApp, почта, AirDrop, «Сохранить в Файлы» | Системное меню `expo-sharing` |
+| Просмотр с зумом и подпись пальцем (временно) | iOS QuickLook + встроенная разметка (Markup) |
+| Повторное редактирование: фильтры и страницы | Оригиналы сканов хранятся, PDF пересобирается |
 
-   ```bash
-   npm install
-   ```
+## Дорожная карта
 
-2. Start the app
+- **Этап 2:** свой редактор PDF: подпись (рисование + сохранённые подписи), логотип или картинка с перемещением и масштабом, импорт фото из галереи.
+- **Этап 3:** распознавание текста на устройстве (Apple Vision) и правка текста: замазка + новый текст поверх. Скрытый текстовый слой для поиска по PDF.
+- **Этап 4:** «Отправить на подпись»: бэкенд (Supabase или Cloudflare), веб-страница для подписанта, статус в приложении.
 
-   ```bash
-   npx expo start
-   ```
+## Как поставить на iPhone (с Windows)
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Нужно: аккаунт Apple Developer ($99/год) и бесплатный аккаунт на expo.dev.
 
 ```bash
-npm run reset-project
+npm install
+npx eas-cli@latest login
+npx eas-cli@latest device:create      # открыть ссылку на iPhone → регистрирует твой телефон
+npx eas-cli@latest build -p ios --profile preview
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+EAS спросит логин Apple ID и сам создаст сертификаты. Через ~15–20 минут придёт ссылка или QR-код: открываешь на iPhone и ставишь.
+Один раз включи «Режим разработчика»: Настройки → Конфиденциальность и безопасность → Режим разработчика.
 
-### Other setup steps
+Альтернатива без регистрации устройства: `build --profile production` + `eas submit` → TestFlight.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Разработка
 
-## Learn more
+```bash
+npm run typecheck
+npm run lint
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Сканер (VisionKit) работает только в установленной сборке, в Expo Go его нет.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Структура
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+src/app/(tabs)/     Главная, Файлы, Функции, Профиль
+src/app/review.tsx  проверка скана: фильтры, страницы, «Сохранить PDF»
+src/app/doc/[id]    документ: открыть, поделиться, изменить, удалить
+src/components/     NotchTabBar (бар с вырезом и кнопкой съёмки), кнопки, превью
+src/lib/            scan, filters, render (Skia), pdf, library (хранилище), draft, settings
+src/theme.ts        дизайн-токены
+```
