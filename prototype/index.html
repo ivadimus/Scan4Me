@@ -9,7 +9,7 @@
 svg.gi{overflow:visible;fill:none;stroke:currentColor;stroke-width:var(--sw,2);stroke-linecap:round;stroke-linejoin:round}
 svg.gi .f{fill:currentColor;stroke:none}svg.gi .g{fill:#4285F4;stroke:none}
 #app .ic,#app .fab{color:#fff}
-.ic{background:linear-gradient(150deg,var(--cyan),#2F7BFF)!important;border-radius:30%!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(10,26,58,.28)}
+.ic{background:#2F7BFF!important;border-radius:30%!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(10,26,58,.28)}
 
 /* VOICE everyday product: a real iPhone app, not a page about one
    IDEA Scan4Me itself, running: tab bar with notch + raised capture button, as in the native build
@@ -33,7 +33,7 @@ input{font:inherit;color:var(--text)}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--top) + 10px) 16px calc(var(--bot) + 130px)}
-.h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--cyan)}.h1.brandh{display:flex;align-items:center;gap:10px}.appic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:30%;background:var(--grad);color:#fff}
+.h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--cyan)}.h1.brandh{display:flex;align-items:center;gap:10px}.appic{width:34px;height:34px;flex:none;display:grid;place-items:center;color:var(--cyan)}.appic svg{width:100%;height:100%}
 .h2{font-size:19px;font-weight:700;margin:0}
 .muted{color:var(--muted);font-size:13px}
 .cap{color:var(--muted);font-size:12px;font-weight:600;margin:22px 0 10px}
@@ -456,14 +456,14 @@ const TABS=[['home','Home','home'],['files','Files','folder'],['tools','Tools','
 function tabbar(){const w=365,cx=w/2,n=68,dd=50,r=26,h=66;const path=`M${r} 0H${cx-n}C${cx-n*.62} 0 ${cx-n*.72} ${dd} ${cx} ${dd}C${cx+n*.72} ${dd} ${cx+n*.62} 0 ${cx+n} 0H${w-r}A${r} ${r} 0 0 1 ${w} ${r}V${h-r}A${r} ${r} 0 0 1 ${w-r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h-r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
  const t=i=>{const[id,l,icn]=TABS[i];return `<button class="tab ${S.tab===id?'on':''}" data-a="tab" data-v="${id}">${ic(icn,25)}<span>${l}</span></button>`};
  return `<nav class="tabbar"><svg class="bar" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--tb1)"/><stop offset="1" style="stop-color:var(--tb2)"/></linearGradient></defs><path d="${path}" fill="url(#tb)" style="stroke:var(--tbs)"/></svg>
- <div class="tabs">${t(0)}${t(1)}<span class="gap"></span>${t(2)}${t(3)}</div><button class="fab" data-a="scan" aria-label="Scan">${ic('scan',38)}</button><span class="fablb">Scan</span></nav>`}
+ <div class="tabs">${t(0)}${t(1)}<span class="gap"></span>${t(2)}${t(3)}</div><button class="fab" data-a="scan" aria-label="Scan">${ic('scan',38)}</button></nav>`}
 async function softDel(d){S.docs=S.docs.filter(x=>x.id!==d.id);d.deletedAt=Date.now();S.trash.unshift(d);await store.put(JSON.parse(JSON.stringify(d)))}
 async function restoreDoc(d,i){S.trash=S.trash.filter(x=>x.id!==d.id);delete d.deletedAt;if(i==null||i<0)i=0;S.docs.splice(Math.min(i,S.docs.length),0,d);S.docs.sort((a,b)=>b.updated-a.updated);await store.put(JSON.parse(JSON.stringify(d)))}
 const daysLeft=d=>Math.max(1,Math.ceil((d.deletedAt+TRASH_MS-Date.now())/864e5));
 function docRow(d){const st=d.sign?.status,tr=!!d.deletedAt;return `<div class="swipe" data-id="${d.id}"><div class="acts">${tr?`<button class="sa arch" data-a="untrash" data-v="${d.id}">${ic('archive',20)}Restore</button><button class="sa del" data-a="purge" data-v="${d.id}">${ic('trash',20)}Delete forever</button>`:`<button class="sa arch" data-a="archive" data-v="${d.id}">${ic('archive',20)}${d.archived?'Restore':'Archive'}</button><button class="sa del" data-a="del" data-v="${d.id}">${ic('trash',20)}Delete</button>`}</div><button class="doc" data-a="${tr?'trashmenu':'open'}" data-v="${d.id}"><span class="thumb">${d.pages[0]?pv(d.pages[0],220,true):''}</span><span style="flex:1;min-width:0"><span class="t" style="display:block">${esc(d.name)}</span><span class="muted">${tr?daysLeft(d)+' '+plural(daysLeft(d),'day','days')+' left':fmtDate(d.updated)+' · '+pagesLbl(d.pages.length)}</span></span>${tr?'<span class="tag wait">Deleted</span>':st==='signed'?'<span class="tag ok">Signed</span>':st==='pending'?'<span class="tag wait">Awaiting</span>':'<span class="tag">PDF</span>'}</button></div>`}
 const V={};
 V.home=()=>{const rec=S.docs.filter(d=>!d.archived).slice(0,5);const hr=new Date().getHours();const hi=hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
- return `<div class="scroll"><div class="between head"><div><div class="muted">${hi}</div><h1 class="h1 brandh"><span class="appic">${ic('scan',24)}</span>Scan4Me</h1></div><button class="avatar" data-a="tab" data-v="me" aria-label="Account">${S.user?esc(S.user.name[0]):ic('person',20)}</button></div>
+ return `<div class="scroll"><div class="between head"><div><div class="muted">${hi}</div><h1 class="h1 brandh"><span class="appic">${ic('scan',34)}</span>Scan4Me</h1></div><button class="avatar" data-a="tab" data-v="me" aria-label="Account">${S.user?esc(S.user.name[0]):ic('person',20)}</button></div>
  ${S.user?'':`<div class="guest">${ic('person',22)}<span style="flex:1">Guest mode: documents are lost when you close the app.</span><button class="linkbtn" data-a="signin">Sign in</button></div>`}
  <div class="quick"><button data-a="reqsign" style="grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;padding:12px"><span class="ic">${ic('sign',25)}</span>Signed document</button></div>
  <div class="between" style="margin:24px 0 10px"><h2 class="h2">Recent</h2>${S.docs.filter(d=>!d.archived).length>5?'<button class="linkbtn" data-a="tab" data-v="files">See all</button>':''}</div>
