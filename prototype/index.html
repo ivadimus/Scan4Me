@@ -82,7 +82,7 @@ input{font:inherit;color:var(--text)}
 .chip{height:36px;padding:0 14px;border-radius:999px;background:var(--surface);font-weight:600;font-size:14px}
 .chip.on{background:var(--cyan);color:#04121F}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{position:relative;background:var(--surface);border-radius:16px;aspect-ratio:.95;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:18% 6px 0;font-size:12.5px;font-weight:600;text-align:center}
+.tile{position:relative;background:var(--surface);border-radius:16px;aspect-ratio:.95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 6px;font-size:12.5px;font-weight:600;text-align:center}
 .tile .lb{height:2.5em;line-height:1.25;display:flex;align-items:center;justify-content:center}
 .tile .ic{width:56px;height:56px}
 .stat{flex:1;padding:16px;background:var(--surface);border-radius:16px}
@@ -483,7 +483,6 @@ V.me=()=>{const pages=S.docs.reduce((n,d)=>n+d.pages.length,0),na=S.docs.filter(
  <div class="cap">Documents</div><button class="setrow" data-a="showdocs"><span>Documents</span><span class="muted">${nd} ›</span></button>
  <button class="setrow" data-a="showsigned"><span>Signed documents</span><span class="muted">${ns} ›</span></button>
  <button class="setrow" data-a="showarch"><span>Archived documents</span><span class="muted">${na} ›</span></button>
- <button class="setrow" data-a="reset"><span style="color:var(--danger)">Delete all documents</span><span class="muted">›</span></button>
  <p class="muted" style="text-align:center;margin-top:18px">Scan4Me prototype · data stays in this browser only</p></div>`};
 
 /* crop */
