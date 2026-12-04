@@ -786,6 +786,7 @@ async function seed(){const mk=async(kind,name,ago,extra)=>{const c=demoPhoto(ki
  for(const d of [a,b])await saveDoc(d)}
 (async()=>{app.innerHTML=`<div class="busy"><div class="spin"></div><div>Loading Scan4Me…</div></div>`;await store.open();{const all=S.user?await store.all():[],now=Date.now();S.docs=[];S.trash=[];for(const d of all){if(d.deletedAt){if(now-d.deletedAt>TRASH_MS)await store.del(d.id);else S.trash.push(d)}else S.docs.push(d)}S.docs.sort((a,b)=>b.updated-a.updated)}
  if(!S.docs.length&&(!S.user||!ls.get('seededEN',false))){await tick();await seed();if(S.user)ls.set('seededEN',true)}S.sigs=S.sigs.map(sigSrc);applyTheme();applyLang();render();
- try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}})();
+ try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}
+ if(!downloads)downloads={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type||'application/octet-stream'});try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:filename});return}}catch(e){if(e?.name==='AbortError'){const x=new Error('declined');x.code='declined';throw x}}const u=URL.createObjectURL(data),l=document.createElement('a');l.href=u;l.download=filename;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};})();
 }
 </script>
