@@ -1,0 +1,221 @@
+<title>Scan4Me Icon Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: five style studies stacked; each = hero Scan icon, 11-icon set, mini tab bar. Tokens first. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --fg:#12151B; --muted:#5F6B7D; --line:#DDE2EA; --accent:#0894B8;
+  --panel-neon:#0B0E1A; --panel-glass:linear-gradient(135deg,#3B2BD9 0%,#C13AD9 48%,#FF8A4C 100%);
+  --font-display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1218; --surface:#171D26; --fg:#EEF2F8; --muted:#97A3B6; --line:#262E3A; --accent:#3FE0F2; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1218; --surface:#171D26; --fg:#EEF2F8; --muted:#97A3B6; --line:#262E3A; --accent:#3FE0F2; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);margin:0;
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--font-display);font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+.lead{color:var(--muted);font-size:14px;line-height:1.45;margin:6px 0 0}
+.style{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.num{font-family:var(--font-display);font-weight:700;font-size:30px;color:var(--accent);line-height:1}
+.head h2{font-family:var(--font-display);font-size:20px;margin:0}
+.head p{margin:0;color:var(--muted);font-size:13px;flex-basis:100%}
+.stage{border-radius:16px;padding:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;min-width:0}
+.stage.light{background:var(--bg)}
+.stage.neon{background:var(--panel-neon)}
+.stage.glass{background:var(--panel-glass)}
+.hero{flex:none;display:grid;place-items:center;width:132px;height:132px}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:12px 8px;flex:1;min-width:240px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);min-width:0}
+.stage.neon .cell,.stage.glass .cell{color:rgba(255,255,255,.75)}
+.cell svg{width:56px;height:56px;overflow:visible}
+.hero svg{width:116px;height:116px;overflow:visible}
+.bar{display:flex;align-items:flex-end;justify-content:space-around;height:78px;border-radius:24px;padding:0 6px 10px;position:relative;
+  background:var(--surface);border:1px solid var(--line)}
+.stage.neon .bar{background:#121729;border-color:#262D4A}
+.stage.glass .bar{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bar .t{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:var(--muted);width:56px}
+.stage.neon .bar .t,.stage.glass .bar .t{color:rgba(255,255,255,.8)}
+.bar .t svg{width:30px;height:30px;overflow:visible}
+.bar .mid{width:84px;display:flex;flex-direction:column;align-items:center;margin-top:-26px;font-size:10px;font-weight:700;gap:0;color:var(--fg)}
+.stage.neon .bar .mid,.stage.glass .bar .mid{color:#fff}
+.bar .mid svg{width:76px;height:76px;overflow:visible}
+.barwrap{width:100%}
+.foot{color:var(--muted);font-size:13px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Scan4Me icon styles</h1>
+    <p class="lead">Five different directions, drawn on the same 11 icons so you can compare shape language, not just color. Each shows the big Scan icon, the full set, and how it sits in the tab bar. Tell me the number you like (or mix: "icons from 2, bar from 4").</p>
+  </header>
+  <main id="root" class="wrap" style="gap:22px"></main>
+  <p class="foot">Concept study in the prototype's cyan-to-blue palette. Once you pick, I apply it to every screen.</p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<script>
+(function(){
+const R=(a,b)=>[a,b];
+/* ---------- shared geometry on a 48 grid. roles: body, body2, acc, acc2, line, detail, dfill, glint ---------- */
+const G={
+scan:[
+ ['line','path',{d:'M7 16V11a4 4 0 0 1 4-4h5M32 7h5a4 4 0 0 1 4 4v5M41 32v5a4 4 0 0 1-4 4h-5M16 41h-5a4 4 0 0 1-4-4v-5'}],
+ ['body','rect',{x:14,y:11,width:20,height:26,rx:4}],
+ ['detail','path',{d:'M19 17h10M19 23h6'}],
+ ['acc','rect',{x:5,y:27,width:38,height:4.5,rx:2.25}]],
+camera:[
+ ['body','path',{d:'M5 17a4 4 0 0 1 4-4h4l2-4h18l2 4h4a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z'}],
+ ['body2','circle',{cx:24,cy:26,r:10}],
+ ['acc','circle',{cx:24,cy:26,r:5.5}],
+ ['glint','circle',{cx:21.8,cy:23.8,r:1.9}],
+ ['acc2','rect',{x:35,y:17,width:4,height:4,rx:1.4}]],
+photo:[
+ ['body','rect',{x:5,y:8,width:38,height:32,rx:7}],
+ ['acc2','circle',{cx:16,cy:18,r:4.2}],
+ ['acc','path',{d:'M5 34l10-9a3 3 0 0 1 4 0l7 6 4-3.5a3 3 0 0 1 4 0L43 33v1a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z'}]],
+sign:[
+ ['body','path',{d:'M31 5l12 12L20 40l-12 2 2-12z'}],
+ ['detail','path',{d:'M26 10l12 12'}],
+ ['acc','path',{d:'M10 30l8 8-9 2z'}],
+ ['line','path',{d:'M16 45c3-3 6-3 9 0s6 3 9 0 6-3 10 0'}]],
+share:[
+ ['line','path',{d:'M17 21.5l14-8M17 26.5l14 8'}],
+ ['body','circle',{cx:12,cy:24,r:7}],
+ ['acc','circle',{cx:36,cy:11,r:7}],
+ ['acc2','circle',{cx:36,cy:37,r:7}]],
+folder:[
+ ['body','path',{d:'M5 13a4 4 0 0 1 4-4h8l4 4h18a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z'}],
+ ['acc','path',{d:'M5 22h38v13a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z'}],
+ ['dfill','circle',{cx:18,cy:29,r:2}],['dfill','circle',{cx:30,cy:29,r:2}],
+ ['detail','path',{d:'M19 34.5q5 4 10 0'}]],
+home:[
+ ['body','path',{d:'M24 6L5 22a2 2 0 0 0 1.3 3.5H10V38a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V25.5h3.7A2 2 0 0 0 43 22z'}],
+ ['acc2','path',{d:'M24 6L5 22a2 2 0 0 0 1.3 3.5h35.4A2 2 0 0 0 43 22z'}],
+ ['acc','path',{d:'M19 42V33a5 5 0 0 1 10 0v9z'}]],
+grid:[
+ ['body','rect',{x:6,y:6,width:16,height:16,rx:5}],
+ ['acc','circle',{cx:34,cy:14,r:8}],
+ ['acc2','circle',{cx:14,cy:34,r:8}],
+ ['body2','rect',{x:26,y:26,width:16,height:16,rx:5}]],
+gear:[
+ ['body','rect',{x:20,y:4,width:8,height:40,rx:3}],
+ ['body','rect',{x:20,y:4,width:8,height:40,rx:3,transform:'rotate(90 24 24)'}],
+ ['body','rect',{x:20,y:4,width:8,height:40,rx:3,transform:'rotate(45 24 24)'}],
+ ['body','rect',{x:20,y:4,width:8,height:40,rx:3,transform:'rotate(-45 24 24)'}],
+ ['body','circle',{cx:24,cy:24,r:14}],
+ ['acc','circle',{cx:24,cy:24,r:6}]],
+blur:[
+ ['body','rect',{x:6,y:9,width:36,height:30,rx:7}],
+ ['detail','path',{d:'M13 18h22M13 24h13'}],
+ ['acc','rect',{x:12,y:29,width:24,height:5.5,rx:2.75}],
+ ['glint','circle',{cx:38,cy:15,r:1.6}]],
+compress:[
+ ['body','rect',{x:4,y:4,width:40,height:40,rx:11}],
+ ['line','path',{d:'M12 28h8v8M36 20h-8v-8M20 28L10 38M28 20l10-10'}]]
+};
+const ORDER=['scan','camera','photo','sign','share','folder','home','grid','gear','blur','compress'];
+const LABEL={scan:'Scan',camera:'Camera',photo:'Photo',sign:'Sign',share:'Share',folder:'Files',home:'Home',grid:'Tools',gear:'Settings',blur:'Blur',compress:'Reduce'};
+const TILE={scan:['#3FE0F2','#2F7BFF'],camera:['#FFB547','#FF5C7A'],photo:['#4ADE80','#14B8A6'],sign:['#A78BFA','#6366F1'],share:['#60A5FA','#2563EB'],folder:['#FACC15','#F97316'],home:['#FB7185','#E11D48'],grid:['#22D3EE','#0EA5E9'],gear:['#94A3B8','#475569'],blur:['#E879F9','#8B5CF6'],compress:['#2DD4BF','#0D9488']};
+
+/* ---------- defs ---------- */
+const lg=(id,stops,x1=0,y1=0,x2=0,y2=1,units)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${units?` gradientUnits="${units}"`:''}>${stops.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:''}/>`).join('')}</linearGradient>`;
+let defs='';
+// 1 clay
+defs+=lg('cBody',[[0,'#FFFFFF'],[1,'#CBD6EA']])+lg('cBody2',[[0,'#E9EFFA'],[1,'#A9B9D6']])+lg('cAcc',[[0,'#6FF0FF'],[1,'#2F7BFF']])+lg('cOr',[[0,'#FFD36B'],[1,'#FF7A3D']]);
+defs+=lg('cShade',[[0.45,'#0A1A3A',0],[1,'#0A1A3A',.28]])+lg('cHi',[[0,'#FFFFFF',.85],[0.5,'#FFFFFF',0]]);
+defs+=lg('cLine',[[0,'#6FF0FF'],[1,'#2F7BFF']],0,0,48,48,'userSpaceOnUse');
+defs+=`<filter id="cSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.6" stdDeviation="2" flood-color="#0B1B3A" flood-opacity=".42"/></filter>`;
+// 3 neon
+defs+=lg('nStroke',[[0,'#3FE0F2'],[1,'#B26BFF']],0,0,48,48,'userSpaceOnUse')+lg('nFill',[[0,'#3FE0F2',.22],[1,'#B26BFF',.12]])+lg('nAcc',[[0,'#FF4FD8'],[1,'#FF9A3D']])+lg('nAcc2',[[0,'#3FE0F2'],[1,'#4D7BFF']]);
+defs+=`<filter id="nGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+// 5 glass
+defs+=lg('gStroke',[[0,'#FFFFFF',.95],[1,'#FFFFFF',.15]],0,0,1,1)+lg('gAcc',[[0,'#7AF3FF',.95],[1,'#3F86FF',.9]])+lg('gPink',[[0,'#FFB36B',.95],[1,'#FF4FA3',.9]])+lg('gLine',[[0,'#FFFFFF',1],[1,'#DDEBFF',.8]],0,0,48,48,'userSpaceOnUse');
+defs+=`<filter id="gSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#1B0B5A" flood-opacity=".35"/></filter>`;
+// 4 tile
+for(const k in TILE)defs+=lg('t_'+k,[[0,TILE[k][0]],[1,TILE[k][1]]],0,0,1,1);
+defs+=lg('tHi',[[0,'#FFFFFF',.45],[0.55,'#FFFFFF',0]])+`<filter id="tSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#0A1A3A" flood-opacity=".35"/></filter>`;
+document.getElementById('defs').innerHTML=defs;
+
+/* ---------- element helper ---------- */
+const el=(tag,a,extra)=>`<${tag} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')} ${extra||''}/>`;
+const FILLROLES=['body','body2','acc','acc2'];
+
+/* ---------- style renderers: (name) => inner svg markup (48 box) ---------- */
+const STY={};
+STY.clay=n=>{const f={body:'url(#cBody)',body2:'url(#cBody2)',acc:'url(#cAcc)',acc2:'url(#cOr)'};let s='<g filter="url(#cSh)">';
+ for(const[r,t,a]of G[n]){
+  if(FILLROLES.includes(r))s+=el(t,a,`fill="${f[r]}" stroke="rgba(255,255,255,.55)" stroke-width=".9"`)+el(t,a,'fill="url(#cShade)"')+el(t,a,'fill="url(#cHi)"');
+  else if(r==='line')s+=el(t,a,'fill="none" stroke="url(#cLine)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"');
+  else if(r==='detail')s+=el(t,a,'fill="none" stroke="#5B6C8E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"');
+  else if(r==='dfill')s+=el(t,a,'fill="#44557A"');
+  else s+=el(t,a,'fill="#fff"');}
+ return s+'</g>'};
+STY.sticker=n=>{const col={body:'#FFD23F',body2:'#FFFFFF',acc:'#FF5A8C',acc2:'#31D6E8'},ink='#0F1226';
+ const pass=(fn)=>G[n].map(([r,t,a])=>fn(r,t,a)).join('');
+ const thick=(w,c)=>pass((r,t,a)=>FILLROLES.includes(r)||r==='dfill'||r==='glint'?el(t,a,`fill="${c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"`):el(t,a,`fill="none" stroke="${c}" stroke-width="${w+1.4}" stroke-linecap="round" stroke-linejoin="round"`));
+ let s=`<g transform="translate(2.4 2.8)">${thick(5,ink)}</g>`+thick(5,'#fff');
+ s+=pass((r,t,a)=>{
+  if(FILLROLES.includes(r))return el(t,a,`fill="${col[r]}" stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"`);
+  if(r==='line')return el(t,a,`fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"`);
+  if(r==='detail')return el(t,a,`fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`);
+  if(r==='dfill')return el(t,a,`fill="${ink}"`);return el(t,a,'fill="#fff" stroke="#0F1226" stroke-width="1"')});
+ return s};
+STY.neon=n=>{let s='<g filter="url(#nGlow)">';
+ for(const[r,t,a]of G[n]){
+  if(r==='body')s+=el(t,a,'fill="url(#nFill)" stroke="url(#nStroke)" stroke-width="2.2" stroke-linejoin="round"');
+  else if(r==='body2')s+=el(t,a,'fill="none" stroke="url(#nStroke)" stroke-width="2" stroke-linejoin="round"');
+  else if(r==='acc')s+=el(t,a,'fill="url(#nAcc)" stroke="none"');
+  else if(r==='acc2')s+=el(t,a,'fill="url(#nAcc2)" stroke="none"');
+  else if(r==='line')s+=el(t,a,'fill="none" stroke="url(#nStroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"');
+  else if(r==='detail')s+=el(t,a,'fill="none" stroke="#CFF4FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"');
+  else if(r==='dfill')s+=el(t,a,'fill="#CFF4FF"');else s+=el(t,a,'fill="#fff"');}
+ return s+'</g>'};
+STY.tile=n=>{let s=`<rect x="3" y="3" width="42" height="42" rx="13" fill="url(#t_${n})" filter="url(#tSh)"/><rect x="3" y="3" width="42" height="42" rx="13" fill="url(#tHi)"/><g transform="translate(24 24) scale(.6) translate(-24 -24)">`;
+ for(const[r,t,a]of G[n]){
+  if(r==='body')s+=el(t,a,'fill="#fff"');else if(r==='body2')s+=el(t,a,'fill="rgba(255,255,255,.8)"');
+  else if(r==='acc')s+=el(t,a,'fill="rgba(255,255,255,.55)"');else if(r==='acc2')s+=el(t,a,'fill="rgba(255,255,255,.38)"');
+  else if(r==='line')s+=el(t,a,'fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"');
+  else if(r==='detail')s+=el(t,a,`fill="none" stroke="${TILE[n][1]}" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"`);
+  else if(r==='dfill')s+=el(t,a,`fill="${TILE[n][1]}" fill-opacity=".8"`);else s+=el(t,a,'fill="#fff"');}
+ return s+'</g>'};
+STY.glass=n=>{let s='<g filter="url(#gSh)">';
+ for(const[r,t,a]of G[n]){
+  if(r==='body')s+=el(t,a,'fill="rgba(255,255,255,.24)" stroke="url(#gStroke)" stroke-width="1.7" stroke-linejoin="round"');
+  else if(r==='body2')s+=el(t,a,'fill="rgba(255,255,255,.14)" stroke="url(#gStroke)" stroke-width="1.7"');
+  else if(r==='acc')s+=el(t,a,'fill="url(#gAcc)" stroke="rgba(255,255,255,.6)" stroke-width=".9"');
+  else if(r==='acc2')s+=el(t,a,'fill="url(#gPink)" stroke="rgba(255,255,255,.6)" stroke-width=".9"');
+  else if(r==='line')s+=el(t,a,'fill="none" stroke="url(#gLine)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"');
+  else if(r==='detail')s+=el(t,a,'fill="none" stroke="rgba(255,255,255,.92)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"');
+  else if(r==='dfill')s+=el(t,a,'fill="rgba(255,255,255,.92)"');else s+=el(t,a,'fill="#fff"');}
+ return s+'</g>'};
+
+const svg=(style,n)=>`<svg viewBox="0 0 48 48" role="img" aria-label="${LABEL[n]}">${STY[style](n)}</svg>`;
+const SECTIONS=[
+ ['clay','Clay 3D','Soft volume, glossy highlight, light from above. Closest to premium mobile-game icons.','light'],
+ ['sticker','Sticker','Thick ink outline, white sticker edge and a hard drop. Flat bright colors, the most playful and funny.','light'],
+ ['neon','Neon line','Thin glowing outlines with magenta and cyan accents on dark. Arcade feel, light on weight.','neon'],
+ ['tile','Gradient tiles','Every icon sits on its own colored squircle with a white glyph. Easy to tell apart, very app-store.','light'],
+ ['glass','Frosted glass','Translucent shapes with bright edges over a colorful backdrop. Modern and airy.','glass']
+];
+const root=document.getElementById('root');
+root.innerHTML=SECTIONS.map(([k,name,desc,stage],i)=>`
+ <section class="style" aria-labelledby="h${i}">
+  <div class="head"><span class="num">${i+1}</span><h2 id="h${i}">${name}</h2><p>${desc}</p></div>
+  <div class="stage ${stage}">
+   <div class="hero">${svg(k,'scan')}</div>
+   <div class="set">${ORDER.map(n=>`<div class="cell">${svg(k,n)}<span>${LABEL[n]}</span></div>`).join('')}</div>
+   <div class="barwrap"><div class="bar">
+     <div class="t">${svg(k,'home')}Home</div><div class="t">${svg(k,'folder')}Files</div>
+     <div class="mid">${svg(k,'scan')}Scan</div>
+     <div class="t">${svg(k,'grid')}Tools</div><div class="t">${svg(k,'gear')}Settings</div>
+   </div></div>
+  </div>
+ </section>`).join('');
+})();
+</script>
