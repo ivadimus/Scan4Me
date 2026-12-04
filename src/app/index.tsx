@@ -43,6 +43,7 @@ export default function App() {
         contentInsetAdjustmentBehavior="never"
         automaticallyAdjustContentInsets={false}
         allowsInlineMediaPlayback
+        mediaCapturePermissionGrantType="grant"
         setSupportMultipleWindows={false}
         hideKeyboardAccessoryView
         style={{ flex: 1, backgroundColor: 'transparent' }}
